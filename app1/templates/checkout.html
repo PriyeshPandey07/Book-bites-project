@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .checkout-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            width: 450px;
+            text-align: center;
+        }
+        .checkout-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .checkout-details {
+            padding: 20px;
+            text-align: left;
+        }
+        .checkout-details p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        .checkout-details strong {
+            color: #333;
+        }
+        .total-price {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .payment-method {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .payment-options label {
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-confirm {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .btn-confirm:hover {
+            background-color: #218838;
+        }
+        .btn-home {
+            display: block;
+            margin-top: 10px;
+            padding: 12px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+        .btn-home:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-header">
+            🛒 Checkout
+        </div>
+        <div class="checkout-details">
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p class="total-price">Total Amount: ${{ total_price }}</p>
+
+            <p class="payment-method">Select Payment Method:</p>
+            <form action="{% url 'confirm_order' %}" method="POST">
+                {% csrf_token %}
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment_method" value="Online Payment" required> Online Payment
+                    </label>
+                    <label>
+                        <input type="radio" name="payment_method" value="Cash on Delivery" required> Cash on Delivery
+                    </label>
+                </div>
+                <button type="submit" class="btn-confirm">✅ Confirm Order</button>
+            </form>
+        </div>
+        <a href="{% url 'view_cart' %}" class="btn-home">🏠 Return to Cart</a>
+    </div>
+</body>
+</html>
